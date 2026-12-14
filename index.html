@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Class XII-A | Our Story</title>
+<title>Class TKJ 2 | Our Story</title>
+<meta name="description" content="Class TKJ 2 — SMK Negeri 2 Pandeglang, 2023–2026. Meet the students, relive our memories, and leave a message.">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-size='40' font-weight='700' font-family='Arial,sans-serif' text-anchor='middle' fill='white'%3ETKJ%3C/text%3E%3C/svg%3E">
+<!-- Pratinjau saat link dibagikan (WhatsApp, dll). Setelah website online, ganti og:image & og:url dengan alamat lengkap (https://...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Class TKJ 2">
+<meta property="og:title" content="Class TKJ 2 | Our Story">
+<meta property="og:description" content="Meet the students, relive our memories, and leave a message for TKJ 2 (2023–2026).">
+<meta property="og:image" content="gallery2.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ── DESIGN TOKENS ───────────────────────────────── */
@@ -343,6 +353,187 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:clamp(36
   .btn-primary:hover{transform:none;}
   .btn-secondary:hover{transform:none;}
 }
+
+/* ═══════════════ iOS GLASS (Liquid Glass) ═══════════════ */
+:root{
+  --glass-bg:rgba(255,255,255,.52);
+  --glass-bg-strong:rgba(255,255,255,.72);
+  --glass-border:rgba(255,255,255,.75);
+  --glass-edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.25);
+  --glass-shadow:0 8px 32px rgba(31,70,160,.16);
+  --glass-blur:blur(22px) saturate(180%);
+}
+[data-theme="dark"]{
+  --glass-bg:rgba(30,41,59,.42);
+  --glass-bg-strong:rgba(20,30,50,.66);
+  --glass-border:rgba(255,255,255,.13);
+  --glass-edge:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),inset 0 0 18px rgba(96,165,250,.06);
+  --glass-shadow:0 8px 32px rgba(0,0,0,.45);
+}
+
+/* Latar berwarna supaya efek kaca terlihat */
+body::before{
+  content:'';position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 34% at 15% 18%,rgba(96,165,250,.55),transparent 70%),
+    radial-gradient(34% 30% at 85% 12%,rgba(56,189,248,.45),transparent 70%),
+    radial-gradient(40% 36% at 78% 82%,rgba(129,140,248,.42),transparent 70%),
+    radial-gradient(34% 30% at 12% 85%,rgba(37,99,235,.35),transparent 70%);
+  filter:blur(30px);
+  animation:glassDrift 22s ease-in-out infinite alternate;
+}
+[data-theme="dark"] body::before{opacity:.75;}
+@keyframes glassDrift{
+  0%{transform:translate3d(0,0,0) scale(1);}
+  50%{transform:translate3d(2.5%,-2%,0) scale(1.06);}
+  100%{transform:translate3d(-2.5%,2.5%,0) scale(1.03);}
+}
+#structure,#gallery{background:transparent;}
+.hero-grid{opacity:.18;}
+
+/* Permukaan kaca */
+nav,.nav-drawer,#music-bar,.structure-card,.student-card,.stats-bar,.table-scroll,
+.m-item,footer,.hero-tag,.btn-secondary,.social-btn,.stag{
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+nav,.nav-drawer{background:var(--glass-bg-strong);border-color:var(--glass-border);box-shadow:var(--glass-edge),0 4px 30px rgba(31,70,160,.10);}
+nav.scrolled{box-shadow:var(--glass-edge),var(--glass-shadow);}
+#music-bar{background:var(--glass-bg);border-color:var(--glass-border);box-shadow:var(--glass-edge),var(--glass-shadow);}
+.structure-card,.student-card,.stats-bar,.table-scroll,.m-item{
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  box-shadow:var(--glass-edge),var(--glass-shadow);
+}
+.structure-card:hover,.student-card:hover{box-shadow:var(--glass-edge),0 18px 48px rgba(37,99,235,.28);}
+.m-item:hover,.m-item.reveal.visible:hover{box-shadow:var(--glass-edge),0 22px 50px rgba(37,99,235,.3);}
+.table-scroll{overflow-x:auto;}
+.schedule-table{background:transparent;border:none;}
+.schedule-table th{background:linear-gradient(135deg,rgba(37,99,235,.88),rgba(56,189,248,.88));}
+.schedule-table td{border-bottom-color:rgba(127,150,200,.22);}
+.schedule-table tr:hover td{background:rgba(255,255,255,.28);}
+[data-theme="dark"] .schedule-table tr:hover td{background:rgba(255,255,255,.06);}
+.stat-item{border-color:rgba(127,150,200,.22);}
+.stat-item:hover{background:rgba(255,255,255,.25);}
+[data-theme="dark"] .stat-item:hover{background:rgba(255,255,255,.05);}
+.card-list li{border-bottom-color:rgba(127,150,200,.22);}
+
+/* Kontrol kecil */
+.hero-tag,.btn-secondary{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-edge);}
+.stag{background:rgba(255,255,255,.4);border:1px solid var(--glass-border);}
+[data-theme="dark"] .stag{background:rgba(255,255,255,.07);}
+.social-btn{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-edge);}
+.student-photo-wrap{box-shadow:0 0 0 5px rgba(255,255,255,.45),0 6px 18px rgba(37,99,235,.25);}
+[data-theme="dark"] .student-photo-wrap{box-shadow:0 0 0 5px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.4);}
+.nav-links a:hover,.nav-drawer a:hover,.nav-drawer a.active{background:rgba(255,255,255,.35);}
+[data-theme="dark"] .nav-links a:hover,[data-theme="dark"] .nav-drawer a:hover,[data-theme="dark"] .nav-drawer a.active{background:rgba(255,255,255,.08);}
+.theme-toggle{box-shadow:inset 0 1px 3px rgba(0,0,0,.18);}
+.theme-toggle::after{box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 0 #fff;}
+
+/* Galeri & lightbox */
+.m-cap{background:linear-gradient(to top,rgba(10,20,60,.55),rgba(10,20,60,0));-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  -webkit-mask-image:linear-gradient(to top,#000 65%,transparent);mask-image:linear-gradient(to top,#000 65%,transparent);}
+#lightbox{background:rgba(8,16,40,.55);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);}
+#lightbox img{border:1px solid rgba(255,255,255,.35);box-shadow:0 24px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4);}
+.lb-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
+footer{background:var(--glass-bg);border-top:1px solid var(--glass-border);box-shadow:var(--glass-edge);}
+
+/* Cadangan untuk browser tanpa backdrop-filter */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--glass-bg:rgba(255,255,255,.92);--glass-bg-strong:rgba(255,255,255,.97);}
+  [data-theme="dark"]{--glass-bg:rgba(30,41,59,.95);--glass-bg-strong:rgba(20,30,50,.98);}
+}
+/* HP: blur lebih ringan supaya tetap mulus */
+@media(max-width:768px){:root{--glass-blur:blur(14px) saturate(170%);}body::before{filter:blur(22px);}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none;}}
+
+/* ═══════════════ FITUR BARU: pencarian, profil, timeline, pesan ═══════════════ */
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;padding:10px;border-radius:22px;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-edge),var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
+.search-box{flex:1 1 260px;display:flex;align-items:center;gap:10px;padding:0 14px;height:46px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid var(--glass-border);transition:all .25s;cursor:text;}
+[data-theme="dark"] .search-box{background:rgba(255,255,255,.06);}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.22);}
+.search-box svg{width:18px;height:18px;flex-shrink:0;color:var(--text2);}
+.search-box input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--text);font:inherit;font-size:14px;}
+.search-box input::placeholder{color:var(--text2);opacity:.75;}
+.chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{border:1px solid var(--glass-border);background:rgba(255,255,255,.4);color:var(--text2);padding:10px 18px;border-radius:50px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .25s;}
+[data-theme="dark"] .chip{background:rgba(255,255,255,.06);}
+.chip:hover{color:var(--accent);transform:translateY(-1px);}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(37,99,235,.35);}
+.result-info{font-size:13px;color:var(--text2);margin:0 6px 20px;min-height:18px;}
+.no-result{text-align:center;padding:48px 20px;color:var(--text2);border-radius:22px;background:var(--glass-bg);border:1px dashed var(--glass-border);}
+
+/* Profil siswa (pop-up) */
+#profile{position:fixed;inset:0;z-index:2100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,16,40,.5);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);}
+#profile.open{display:flex;animation:fadeIn .25s ease;}
+.pf-card{position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;padding:34px 26px 24px;border-radius:30px;text-align:center;background:var(--glass-bg-strong);border:1px solid var(--glass-border);box-shadow:var(--glass-edge),0 30px 80px rgba(0,0,0,.4);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:pfPop .35s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pfPop{from{opacity:0;transform:scale(.92) translateY(14px);}to{opacity:1;transform:none;}}
+.pf-photo{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;overflow:hidden;border:3px solid var(--accent);box-shadow:0 0 0 7px rgba(255,255,255,.4),0 12px 30px rgba(37,99,235,.3);background:var(--tag);position:relative;display:flex;align-items:center;justify-content:center;font-size:56px;}
+.pf-photo img{width:100%;height:100%;object-fit:cover;}
+.pf-num{display:inline-block;font-size:11px;font-weight:700;color:#fff;padding:3px 10px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--gold));margin-bottom:8px;}
+.pf-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--text);line-height:1.2;}
+.pf-role{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.pf-rows{display:grid;gap:10px;margin:20px 0 14px;text-align:left;}
+.pf-row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.38);border:1px solid var(--glass-border);font-size:14px;color:var(--text);}
+[data-theme="dark"] .pf-row{background:rgba(255,255,255,.06);}
+.pf-row span{font-size:20px;}
+.pf-row small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);}
+.pf-card .student-tags{margin-top:0;}
+.pf-card .student-socials{margin-top:18px;gap:12px;}
+.pf-card .social-btn{width:44px;height:44px;}
+.pf-card .social-btn svg{width:20px;height:20px;}
+.pf-bar{display:flex;justify-content:space-between;gap:10px;margin-top:22px;}
+.pf-btn{flex:1;border:1px solid var(--glass-border);background:rgba(255,255,255,.4);color:var(--text);padding:11px 14px;border-radius:14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .25s;}
+[data-theme="dark"] .pf-btn{background:rgba(255,255,255,.07);}
+.pf-btn:hover{background:var(--accent);color:#fff;transform:translateY(-2px);}
+.pf-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(255,255,255,.4);color:var(--text);cursor:pointer;font-size:15px;transition:all .25s;}
+[data-theme="dark"] .pf-close{background:rgba(255,255,255,.08);}
+.pf-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg);}
+.student-card{cursor:pointer;}
+
+/* Timeline */
+.since-chip{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 22px;border-radius:50px;font-size:14px;font-weight:500;color:var(--text);background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
+.timeline{position:relative;max-width:900px;margin:0 auto;padding:6px 0;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:linear-gradient(to bottom,var(--accent2),var(--gold),var(--accent2));border-radius:3px;opacity:.55;}
+.tl-item{position:relative;width:50%;padding:0 40px 34px 0;text-align:right;}
+.tl-item:nth-child(even){margin-left:50%;padding:0 0 34px 40px;text-align:left;}
+.tl-dot{position:absolute;top:20px;right:-10px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));border:3px solid var(--bg);box-shadow:0 0 0 4px rgba(37,99,235,.25);}
+.tl-item:nth-child(even) .tl-dot{right:auto;left:-10px;}
+.tl-card{display:inline-block;max-width:100%;text-align:left;padding:18px 22px;border-radius:20px;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-edge),var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
+.tl-item:hover .tl-card{transform:translateY(-4px);}
+.tl-date{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;}
+.tl-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);margin-top:3px;}
+.tl-text{font-size:13px;color:var(--text2);line-height:1.6;margin-top:5px;}
+@media(max-width:768px){
+  .timeline::before{left:14px;transform:none;}
+  .tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 24px 46px;text-align:left;}
+  .tl-dot,.tl-item:nth-child(even) .tl-dot{left:5px;right:auto;}
+  .tl-card{display:block;}
+}
+
+/* Dinding pesan */
+.msg-form{max-width:680px;margin:0 auto 44px;padding:22px;border-radius:26px;display:grid;gap:12px;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-edge),var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
+.field{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--glass-border);background:rgba(255,255,255,.5);color:var(--text);font:inherit;font-size:14px;outline:none;transition:all .25s;resize:vertical;}
+[data-theme="dark"] .field{background:rgba(255,255,255,.06);}
+.field::placeholder{color:var(--text2);opacity:.75;}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.22);}
+.msg-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.char-count{margin-right:auto;font-size:12px;color:var(--text2);}
+.msg-actions .btn-primary,.msg-actions .btn-secondary{padding:11px 22px;font-size:14px;}
+.msg-hint{font-size:12px;color:var(--text2);line-height:1.5;min-height:18px;}
+.msg-hint.err{color:#e11d48;}
+.msg-wall{column-count:3;column-gap:16px;}
+.msg-card{break-inside:avoid;margin-bottom:16px;padding:18px 18px 16px;border-radius:20px;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-edge),var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:transform .35s cubic-bezier(.34,1.56,.64,1);position:relative;}
+.msg-card:hover{transform:translateY(-4px);}
+.msg-text{font-size:14px;line-height:1.7;color:var(--text);white-space:pre-wrap;word-wrap:break-word;}
+.msg-from{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;font-weight:600;color:var(--text);}
+.msg-from small{display:block;font-weight:400;font-size:11px;color:var(--text2);}
+.msg-av{width:36px;height:36px;border-radius:50%;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.6);}
+.msg-av img{width:100%;height:100%;object-fit:cover;}
+.msg-del{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(127,150,200,.2);color:var(--text2);cursor:pointer;font-size:12px;opacity:0;transition:all .2s;}
+.msg-card:hover .msg-del,.msg-del:focus{opacity:1;}
+.msg-del:hover{background:#e11d48;color:#fff;}
+.msg-empty{text-align:center;padding:40px 20px;border-radius:22px;color:var(--text2);background:var(--glass-bg);border:1px dashed var(--glass-border);}
+@media(max-width:1024px){.msg-wall{column-count:2;}}
+@media(max-width:640px){.msg-wall{column-count:1;}.msg-actions .btn-primary,.msg-actions .btn-secondary{flex:1;justify-content:center;}.char-count{flex-basis:100%;}.msg-del{opacity:1;}}
 </style>
 </head>
 <body>
@@ -374,6 +565,8 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:clamp(36
     <a href="#structure">Structure</a>
     <a href="#students">Students</a>
     <a href="#gallery">Gallery</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#messages">Messages</a>
   </div>
   <div class="nav-right">
     <span id="theme-icon" class="theme-icon">☀️</span>
@@ -390,6 +583,8 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:clamp(36
   <a href="#structure" onclick="closeDrawer()">🏗️ Structure</a>
   <a href="#students" onclick="closeDrawer()">👥 Students</a>
   <a href="#gallery" onclick="closeDrawer()">📸 Gallery</a>
+  <a href="#timeline" onclick="closeDrawer()">🕒 Timeline</a>
+  <a href="#messages" onclick="closeDrawer()">💌 Messages</a>
 </div>
 
 <!-- ═══ HOME ═══════════════════════════════════════ -->
@@ -405,7 +600,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:clamp(36
       <a href="#gallery" class="btn-secondary">📸 View Memories</a>
     </div>
     <div class="stats-bar">
-      <div class="stat-item"><div class="stat-num">32</div><div class="stat-label">Students</div></div>
+      <div class="stat-item"><div class="stat-num" id="statStudents">32</div><div class="stat-label">Students</div></div>
       <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Subjects</div></div>
       <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Events</div></div>
       <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Memories</div></div>
@@ -503,9 +698,22 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:clamp(36
     <div class="section-header reveal">
       <div class="section-tag">✦ Our People</div>
       <h2 class="section-title">Meet The <em>Students</em></h2>
-      <p class="section-sub">32 unique individuals, one amazing class. Each with a story worth telling.</p>
+      <p class="section-sub"><span id="subCount">32</span> unique individuals, one amazing class. Each with a story worth telling.</p>
     </div>
+    <div class="toolbar reveal">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="studentSearch" type="search" placeholder="Search name, hobby, dream…" autocomplete="off" aria-label="Search students">
+      </label>
+      <div class="chips" id="roleChips">
+        <button class="chip active" data-f="all" type="button">All</button>
+        <button class="chip" data-f="officers" type="button">Officers</button>
+        <button class="chip" data-f="students" type="button">Students</button>
+      </div>
+    </div>
+    <div class="result-info" id="resultInfo"></div>
     <div class="students-grid" id="studentsGrid"></div>
+    <div class="no-result" id="noResult" style="display:none">😕 No student found. Try another keyword.</div>
   </div>
 </section>
 
@@ -554,12 +762,53 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:clamp(36
   </div>
 </section>
 
+<!-- ═══ TIMELINE ═════════════════════════════════════ -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Our Story</div>
+      <h2 class="section-title">Class <em>Timeline</em></h2>
+      <p class="section-sub">From the first day to graduation — the moments that made TKJ 2.</p>
+      <div class="since-chip" id="sinceChip"></div>
+    </div>
+    <div class="timeline" id="timelineList"></div>
+  </div>
+</section>
+
+<!-- ═══ MESSAGES ═════════════════════════════════════ -->
+<section id="messages">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Wall of Messages</div>
+      <h2 class="section-title">Messages &amp; <em>Impressions</em></h2>
+      <p class="section-sub">Leave a few words for the class — a memory, a thank you, or a goodbye.</p>
+    </div>
+    <form class="msg-form reveal" id="msgForm" autocomplete="off">
+      <input id="msgName" class="field" list="studentNames" maxlength="40" placeholder="Your name" aria-label="Your name">
+      <datalist id="studentNames"></datalist>
+      <textarea id="msgText" class="field" maxlength="280" rows="4" placeholder="Write your message &amp; impression…" aria-label="Your message"></textarea>
+      <div class="msg-actions">
+        <span class="char-count" id="msgCount">0 / 280</span>
+        <button type="button" class="btn-secondary" id="msgWA">💬 Send via WhatsApp</button>
+        <button type="submit" class="btn-primary">Post to wall ✦</button>
+      </div>
+      <p class="msg-hint" id="msgHint">Posted messages are saved on this device only. Use “Send via WhatsApp” to deliver yours to the class admin.</p>
+    </form>
+    <div class="msg-wall" id="msgWall"></div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">✦ Class TKJ 2</div>
   <div class="footer-text">SMK Negri 2 Pandeglang — Academic Year 2023 / 2026<br>"Together we learn, together we grow."</div>
   <div class="footer-hand">Made with ❤️ by Class TKJ 2</div>
 </footer>
+
+<!-- STUDENT PROFILE -->
+<div id="profile" role="dialog" aria-modal="true" aria-label="Student profile" onclick="closeProfile(event)">
+  <div class="pf-card" id="pfCard"></div>
+</div>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" onclick="closeLB(event)">
@@ -570,6 +819,41 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:clamp(36
   <button class="lb-btn" id="lb-next" onclick="navLB(1,event)">›</button>
 </div>
 
-<script src="main.js"></script>
+<script src="main.js?v=3"></script>
+<script>
+/* ── LIGHTBOX (berdiri sendiri, tidak tergantung main.js) ── */
+(function(){
+  if(typeof window.showLB==='function')return;   // jaga-jaga kalau main.js lama sudah punya
+  var idx=0;
+  function items(){return Array.prototype.slice.call(document.querySelectorAll('.m-item'));}
+  function show(i){
+    var list=items(); if(!list.length)return;
+    idx=(i+list.length)%list.length;
+    var it=list[idx];
+    document.getElementById('lb-img').src=it.querySelector('img').getAttribute('src');
+    document.getElementById('lb-cap').innerHTML=it.querySelector('b').innerHTML+'<small>'+it.querySelector('small').innerHTML+'</small>';
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function close(e){
+    if(e&&e.target&&['lightbox','lb-close'].indexOf(e.target.id)===-1)return;
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow='';
+  }
+  function nav(d,e){if(e)e.stopPropagation();show(idx+d);}
+  window.showLB=show; window.closeLB=close; window.navLB=nav;
+  document.addEventListener('click',function(e){
+    var it=e.target.closest&&e.target.closest('.m-item');
+    if(!it)return;
+    show(items().indexOf(it));
+  });
+  document.addEventListener('keydown',function(e){
+    if(!document.getElementById('lightbox').classList.contains('open'))return;
+    if(e.key==='Escape')close({target:{id:'lightbox'}});
+    if(e.key==='ArrowRight')nav(1);
+    if(e.key==='ArrowLeft')nav(-1);
+  });
+})();
+</script>
 </body>
 </html>

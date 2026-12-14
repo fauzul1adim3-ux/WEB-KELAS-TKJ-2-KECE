@@ -64,6 +64,9 @@ function renderStudents(){
   students.forEach((s,i)=>{
     const c=document.createElement('div');
     c.className='student-card reveal '+dl[i%4];
+    c.dataset.i=i;
+    c.dataset.group=/president|vice|secretary|treasurer/i.test(s.role)?'officers':'students';
+    c.dataset.search=[s.name,s.role,s.hobby,s.dream,(s.tags||[]).join(' ')].join(' ').toLowerCase();
     c.innerHTML=`
       <div class="student-num">${s.num}</div>
       <div class="student-photo-wrap">
@@ -154,7 +157,7 @@ const obs=new IntersectionObserver(entries=>{
 /* ── NAVBAR SCROLL ─────────────────────────────────── */
 window.addEventListener('scroll',()=>{
   document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
-  const secs=['home','structure','students','gallery'];
+  const secs=['home','structure','students','gallery','timeline','messages'];
   let cur='';
   secs.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-100)cur=id;});
   const sel='#'+cur;
@@ -163,38 +166,201 @@ window.addEventListener('scroll',()=>{
   });
 },{passive:true});
 
-/* ── LIGHTBOX ──────────────────────────────────────── */
-let lbIndex=0;
-const lbItems=()=>[...document.querySelectorAll('.m-item')];
-function showLB(i){
-  const items=lbItems();
-  if(!items.length)return;
-  lbIndex=(i+items.length)%items.length;
-  const it=items[lbIndex];
-  document.getElementById('lb-img').src=it.querySelector('img').getAttribute('src');
-  document.getElementById('lb-cap').innerHTML=it.querySelector('b').innerHTML+'<small>'+it.querySelector('small').innerHTML+'</small>';
-  document.getElementById('lightbox').classList.add('open');
+/* ══════════════ FITUR BARU ══════════════════════════════
+   ▸ Ubah WA_ADMIN untuk nomor tujuan tombol "Send via WhatsApp"
+   ▸ Isi messagesData untuk pesan tetap (tampil di semua pengunjung)
+   ▸ Edit timelineData untuk mengubah isi timeline                */
+const WA_ADMIN="6285695021458";           // format 62xxxxxxxxxx (tanpa + / 0)
+const GRAD_YEAR=2026, GRAD_MONTH=6;       // bulan kelulusan (1–12)
+
+const messagesData=[
+  // {from:"Nama Siswa", text:"Pesan & kesan..."},
+];
+
+const timelineData=[
+  {date:"2023",          title:"The Journey Begins",          text:"A new class, a new chapter at SMK Negeri 2 Pandeglang — Class TKJ 2 is born."},
+  {date:"2023",          title:"TKJ-Wide Bald Day",           text:"A day the whole TKJ will never forget."},
+  {date:"November 2023", title:"TKJ Boy",                     text:"Captured in our memory gallery."},
+  {date:"July 2024",     title:"With Ibu Nur",                text:"A memory together with our teacher, Ibu Nur."},
+  {date:"June 2025",     title:"Class Picnic",                text:"A day out together as a class."},
+  {date:"June 2026",     title:"Graduation Dress Rehearsal",  text:"Getting ready for the big day."},
+  {date:"June 2026",     title:"Graduation Day",              text:"We made it — three years, one class."},
+  {date:"June 2026",     title:"Diploma Collection Day",      text:"Coming back to school to collect our diplomas."},
+];
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+/* ── Pencarian & filter siswa ── */
+let roleFilter='all';
+function applyFilter(){
+  const q=document.getElementById('studentSearch').value.trim().toLowerCase();
+  const terms=q.split(/\s+/).filter(Boolean);
+  const cards=document.querySelectorAll('#studentsGrid .student-card');
+  let shown=0;
+  cards.forEach(c=>{
+    const ok=(roleFilter==='all'||c.dataset.group===roleFilter)&&terms.every(t=>c.dataset.search.includes(t));
+    c.style.display=ok?'':'none';
+    if(ok)shown++;
+  });
+  document.getElementById('resultInfo').textContent=
+    (q||roleFilter!=='all')?`Showing ${shown} of ${cards.length} students`:`${cards.length} students`;
+  document.getElementById('noResult').style.display=shown?'none':'block';
+}
+
+/* ── Profil siswa (pop-up) ── */
+let pfIndex=-1;
+function visibleIdx(){
+  return [...document.querySelectorAll('#studentsGrid .student-card')]
+    .filter(c=>c.style.display!=='none').map(c=>+c.dataset.i);
+}
+function openProfile(i){
+  const s=students[i]; if(!s)return;
+  pfIndex=i;
+  const card=document.getElementById('pfCard');
+  card.innerHTML=`
+    <button class="pf-close" type="button" onclick="closeProfile()" aria-label="Close">✕</button>
+    <div class="pf-photo"><img src="${esc(s.photo)}" alt="${esc(s.name)}"></div>
+    <div class="pf-num">#${esc(s.num)}</div>
+    <div class="pf-name">${esc(s.name)}</div>
+    <div class="pf-role">${esc(s.role)}</div>
+    <div class="pf-rows">
+      <div class="pf-row"><span>🎯</span><div><small>Hobby</small>${esc(s.hobby)}</div></div>
+      <div class="pf-row"><span>✨</span><div><small>Dream</small>${esc(s.dream)}</div></div>
+    </div>
+    <div class="student-tags">${(s.tags||[]).map(t=>`<span class="stag">${esc(t)}</span>`).join('')}</div>
+    <div class="student-socials">${socialLink('wa',s.wa)}${socialLink('ig',s.ig)}${socialLink('tt',s.tt)}</div>
+    <div class="pf-bar">
+      <button class="pf-btn" type="button" onclick="stepProfile(-1)">‹ Prev</button>
+      <button class="pf-btn" type="button" onclick="stepProfile(1)">Next ›</button>
+    </div>`;
+  const img=card.querySelector('.pf-photo img');
+  img.onerror=()=>{img.remove();card.querySelector('.pf-photo').textContent='👤';};
+  document.getElementById('profile').classList.add('open');
   document.body.style.overflow='hidden';
 }
-function closeLB(e){
-  if(e&&e.target&&!['lightbox','lb-close'].includes(e.target.id))return;
-  document.getElementById('lightbox').classList.remove('open');
+function stepProfile(d){
+  const list=visibleIdx(); if(!list.length)return;
+  const pos=list.indexOf(pfIndex);
+  openProfile(list[(pos+d+list.length)%list.length]);
+}
+function closeProfile(e){
+  if(e&&e.target&&e.target.id!=='profile')return;
+  document.getElementById('profile').classList.remove('open');
   document.body.style.overflow='';
 }
-function navLB(d,e){if(e)e.stopPropagation();showLB(lbIndex+d);}
-document.getElementById('masonry').addEventListener('click',e=>{
-  const it=e.target.closest('.m-item');if(it)showLB(+it.dataset.i);
-});
-document.addEventListener('keydown',e=>{
-  if(!document.getElementById('lightbox').classList.contains('open'))return;
-  if(e.key==='Escape')closeLB({target:{id:'lightbox'}});
-  if(e.key==='ArrowRight')navLB(1);
-  if(e.key==='ArrowLeft')navLB(-1);
-});
+
+/* ── Timeline ── */
+function renderTimeline(){
+  document.getElementById('timelineList').innerHTML=timelineData.map((t,i)=>`
+    <div class="tl-item reveal rd${i%4+1}">
+      <span class="tl-dot"></span>
+      <div class="tl-card">
+        <div class="tl-date">${esc(t.date)}</div>
+        <div class="tl-title">${esc(t.title)}</div>
+        <div class="tl-text">${esc(t.text)}</div>
+      </div>
+    </div>`).join('');
+  const now=new Date();
+  const diff=(now.getFullYear()-GRAD_YEAR)*12+(now.getMonth()+1-GRAD_MONTH);
+  document.getElementById('sinceChip').textContent=
+    diff>0?`🎓 ${diff} month${diff>1?'s':''} since graduation`:
+    diff===0?'🎓 It\u2019s graduation month!':
+    `⏳ ${-diff} month${-diff>1?'s':''} until graduation`;
+}
+
+/* ── Dinding pesan ── */
+const MSG_KEY='tkj2_messages_v1';
+function loadLocalMsgs(){try{return JSON.parse(localStorage.getItem(MSG_KEY)||'[]');}catch(e){return[];}}
+function saveLocalMsgs(a){try{localStorage.setItem(MSG_KEY,JSON.stringify(a));return true;}catch(e){return false;}}
+function msgAvatar(name){
+  const n=(name||'').trim().toLowerCase();
+  const st=students.find(x=>x.name.toLowerCase()===n);
+  const ini=esc((name||'?').trim().charAt(0).toUpperCase()||'?');
+  return st?`<span class="msg-av"><img src="${esc(st.photo)}" alt="" onerror="this.remove()"></span>`:`<span class="msg-av">${ini}</span>`;
+}
+function renderMessages(){
+  const fixed=messagesData.map(m=>({from:m.from,text:m.text,local:false}));
+  const local=loadLocalMsgs().slice().reverse().map(m=>({...m,local:true}));
+  const all=[...local,...fixed];
+  const wall=document.getElementById('msgWall');
+  if(!all.length){wall.innerHTML='<div class="msg-empty">💌 No messages yet — be the first to leave one!</div>';return;}
+  wall.innerHTML=all.map(m=>`
+    <div class="msg-card">
+      ${m.local?`<button class="msg-del" type="button" data-del="${esc(m.id)}" title="Delete" aria-label="Delete message">✕</button>`:''}
+      <div class="msg-text">${esc(m.text)}</div>
+      <div class="msg-from">${msgAvatar(m.from)}<div>${esc(m.from)}${m.local?'<small>on this device</small>':''}</div></div>
+    </div>`).join('');
+}
+function setHint(t,err){const h=document.getElementById('msgHint');h.textContent=t;h.classList.toggle('err',!!err);}
+function readMsgForm(){
+  const name=document.getElementById('msgName').value.trim()||'Anonymous';
+  const text=document.getElementById('msgText').value.trim();
+  return {name,text};
+}
+
+function initExtras(){
+  /* jumlah siswa otomatis */
+  const n=students.length;
+  document.getElementById('statStudents').textContent=n;
+  document.getElementById('subCount').textContent=n;
+
+  /* pencarian + filter */
+  document.getElementById('studentSearch').addEventListener('input',applyFilter);
+  document.getElementById('roleChips').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    roleFilter=b.dataset.f;
+    document.querySelectorAll('#roleChips .chip').forEach(x=>x.classList.toggle('active',x===b));
+    applyFilter();
+  });
+  applyFilter();
+
+  /* klik kartu → profil */
+  document.getElementById('studentsGrid').addEventListener('click',e=>{
+    const c=e.target.closest('.student-card'); if(c)openProfile(+c.dataset.i);
+  });
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('profile').classList.contains('open'))return;
+    if(e.key==='Escape')closeProfile({target:{id:'profile'}});
+    if(e.key==='ArrowRight')stepProfile(1);
+    if(e.key==='ArrowLeft')stepProfile(-1);
+  });
+
+  /* timeline */
+  renderTimeline();
+
+  /* pesan */
+  document.getElementById('studentNames').innerHTML=students.map(s=>`<option value="${esc(s.name)}">`).join('');
+  renderMessages();
+  const ta=document.getElementById('msgText');
+  ta.addEventListener('input',()=>{document.getElementById('msgCount').textContent=`${ta.value.length} / 280`;});
+  document.getElementById('msgForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const {name,text}=readMsgForm();
+    if(text.length<2){setHint('Please write a message first.',true);return;}
+    const arr=loadLocalMsgs();
+    arr.push({id:String(Date.now()),from:name,text});
+    if(!saveLocalMsgs(arr)){setHint('Could not save on this device (browser storage is blocked).',true);return;}
+    ta.value='';document.getElementById('msgCount').textContent='0 / 280';
+    setHint('Posted! ✦ Want it to reach the admin too? Tap “Send via WhatsApp”.',false);
+    renderMessages();
+  });
+  document.getElementById('msgWA').addEventListener('click',()=>{
+    const {name,text}=readMsgForm();
+    if(text.length<2){setHint('Please write a message first.',true);return;}
+    const msg=`Message & Impression for Class TKJ 2\nFrom: ${name}\n\n${text}`;
+    window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  });
+  document.getElementById('msgWall').addEventListener('click',e=>{
+    const b=e.target.closest('[data-del]'); if(!b)return;
+    saveLocalMsgs(loadLocalMsgs().filter(m=>m.id!==b.dataset.del));
+    renderMessages();
+  });
+}
 
 /* ── INIT ──────────────────────────────────────────── */
 window.addEventListener('load',()=>{
   setTimeout(()=>document.getElementById('loader').classList.add('hidden'),2400);
   renderStudents();
+  initExtras();
   setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>obs.observe(el)),300);
 });
