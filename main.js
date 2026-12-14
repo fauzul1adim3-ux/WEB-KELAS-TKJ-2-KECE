@@ -6,38 +6,38 @@
    Isi "" jika tidak ada / belum diisi */
 const students=[
   {name:"A. Agil Agustiana",   role:"Student",  num:"01",hobby:"Gamer",    dream:"Engineering",        photo:"agil.jpeg",  tags:["PROGRAMMER","ENGGINERING"],      wa:"6285213938037",  ig:"syaagielz",    tt:"callme_gilll"},
-  {name:"Anggun Fitri Rahayu",     role:"Vice President",   num:"02",hobby:"Reading",     dream:"Doctor",          photo:"https://randomuser.me/api/portraits/women/44.jpg", tags:["Academic","Kind"],      wa:"6285891645626",ig:"fitrirahayufit ",  tt:"sitirahma"},
+  {name:"Anggun Fitri Rahayu",     role:"Vice President",   num:"02",hobby:"Reading",     dream:"Doctor",          photo:"https://randomuser.me/api/portraits/women/44.jpg", tags:["Academic","Kind"],      wa:"6285891645626",ig:"fitrirahayufit",  tt:""},
   {name:"Annisa Nur Novianti",   role:"Secretary", num:"03", hobby:"Photography", dream:"Journalist",      photo:"ANNISA.jpg",  tags:["Creative","Media"],     wa:"6285782705453",  ig:"annisanvanti_",    tt:"annisanvnti_"},
-  {name:"Aula Rstiyani",   role:"Treasurer",        num:"04",hobby:"Cooking",     dream:"Chef",            photo:"https://randomuser.me/api/portraits/women/33.jpg", tags:["Organized","Culinary"], wa:"6281234560004",ig:"dewi.lestari",    tt:"dewilestari"},
-  {name:"Bima Reksa P",role:"Student",         num:"05",hobby:"Gaming",      dream:"Game Dev",        photo:"https://randomuser.me/api/portraits/men/22.jpg",  tags:["Tech","Creative"],      wa:"6281234560005",ig:"rizky.firma",     tt:"rizkyfirma"},
-  {name:"Dani Chandra R", role:"Student",          num:"06",hobby:"Dance",       dream:"Performer",       photo:"https://randomuser.me/api/portraits/women/26.jpg", tags:["Arts","Active"],        wa:"6281234560006",ig:"putri.maharani",  tt:"putrimaharani"},
-  {name:"Dira Aurelia",  role:"Student",          num:"07",hobby:"Coding",      dream:"Software Eng.",   photo:"https://randomuser.me/api/portraits/men/34.jpg",  tags:["Tech","Logic"],         wa:"6281234560007",ig:"fajar.nugraha",   tt:"fajarnugraha"},
+  {name:"Aula Rstiyani",   role:"Treasurer",        num:"04",hobby:"Cooking",     dream:"Chef",            photo:"https://randomuser.me/api/portraits/women/33.jpg", tags:["Organized","Culinary"], wa:"",ig:"",    tt:""},
+  {name:"Bima Reksa P",role:"Student",         num:"05",hobby:"Gaming",      dream:"Game Dev",        photo:"https://randomuser.me/api/portraits/men/22.jpg",  tags:["Tech","Creative"],      wa:"",ig:"",     tt:""},
+  {name:"Dani Chandra R", role:"Student",          num:"06",hobby:"Dance",       dream:"Performer",       photo:"https://randomuser.me/api/portraits/women/26.jpg", tags:["Arts","Active"],        wa:"",ig:"",  tt:""},
+  {name:"Dira Aurelia",  role:"Student",          num:"07",hobby:"Coding",      dream:"Software Eng.",   photo:"https://randomuser.me/api/portraits/men/34.jpg",  tags:["Tech","Logic"],         wa:"",ig:"",   tt:""},
   {name:"Fauzul Adim",    role:"Student",          num:"08",hobby:"Fishing",    dream:"Network Engginering",          photo:"adim.jpeg", tags:["Networking","Pemecut ai"],          wa:"6285695021458",  ig:"fauzulzee_",     tt:"vargenz_"},
   {name:"Hidayatul Mustakim",  role:"Vice President", num:"09", hobby:"Fishing",  dream:"Militery",         photo:"aim.jpeg",  tags:["Sports","Smart"],        wa:"6283159377548",  ig:"aimm_mustaqim",   tt:"aim_hm9"},
-  {name:"Ihsan Saputra", role:"Student",          num:"10",hobby:"Writing",     dream:"Author",          photo:"https://randomuser.me/api/portraits/women/62.jpg", tags:["Literature","Creative"],wa:"6281234560010",ig:"nabila.azzahra",  tt:"nabilaazzahra"},
-  {name:"Juita Rahma S", role:"Student",          num:"11",hobby:"Music",       dream:"Musician",        photo:"https://randomuser.me/api/portraits/men/52.jpg",  tags:["Arts","Music"],         wa:"6281234560011",ig:"m.rafli",         tt:"muhrafli"},
-  {name:"Khumaira Azzahra", role:"Student",          num:"12",hobby:"Volunteering",dream:"Activist",        photo:"https://randomuser.me/api/portraits/women/17.jpg", tags:["Social","Caring"],      wa:"6281234560012",ig:"clarissa.putri",  tt:"clarissaputri"},
+  {name:"Ihsan Saputra", role:"Student",          num:"10",hobby:"Writing",     dream:"Author",          photo:"https://randomuser.me/api/portraits/women/62.jpg", tags:["Literature","Creative"],wa:"",ig:"",  tt:""},
+  {name:"Juita Rahma S", role:"Student",          num:"11",hobby:"Music",       dream:"Musician",        photo:"https://randomuser.me/api/portraits/men/52.jpg",  tags:["Arts","Music"],         wa:"",ig:"",         tt:""},
+  {name:"Khumaira Azzahra", role:"Student",          num:"12",hobby:"Volunteering",dream:"Activist",        photo:"https://randomuser.me/api/portraits/women/17.jpg", tags:["Social","Caring"],      wa:"",ig:"",  tt:""},
   {name:"Lani Prihastia", role:"Student",          num:"13",hobby:"Readding",      dream:"Pilot",       photo:"lani.jpg",  tags:["Outdoors","Science"],   wa:"6289510700753",  ig:"prhstiaaa_",  tt:"tiaaaaaaa"},
-  {name:"M. Agus Firdaus",  role:"Student",          num:"14",hobby:"Yoga",        dream:"Psychologist",    photo:"https://randomuser.me/api/portraits/women/28.jpg", tags:["Wellness","Calm"],      wa:"6281234560014",ig:"indah.permata",   tt:"indahpermata"},
+  {name:"M. Agus Firdaus",  role:"Student",          num:"14",hobby:"Yoga",        dream:"Psychologist",    photo:"https://randomuser.me/api/portraits/women/28.jpg", tags:["Wellness","Calm"],      wa:"",ig:"",   tt:""},
   {name:"M. Roif Al Kautsar",  role:"Student",          num:"15",hobby:"Bissnis",       dream:"Militer",      photo:"roif.jpg",  tags:["Logic","Thinker"],      wa:"6281398096184",ig:"boallll_",   tt:"slashhhh____"},
-  {name:"M. Arif Irwansyah",  role:"Student",          num:"16",hobby:"Astronomy",   dream:"Astronomer",      photo:"https://randomuser.me/api/portraits/women/39.jpg", tags:["Science","Dreamer"],    wa:"6281234560016",ig:"layla.nuraini",   tt:"laylanuraini"},
-  {name:"Mila Amelia",role:"Student",          num:"17",hobby:"Skateboarding",dream:"Entrepreneur",   photo:"https://randomuser.me/api/portraits/men/18.jpg",  tags:["Active","Bold"],        wa:"6281234560017",ig:"m.ilham",         tt:"mocilham"},
-  {name:"M. Datul Kahfi",   role:"Student",          num:"18",hobby:"Gardening",   dream:"Botanist",        photo:"https://randomuser.me/api/portraits/women/47.jpg", tags:["Nature","Science"],     wa:"6281234560018",ig:"nina.kartika",    tt:"ninakartika"},
-  {name:"M. Ginda",  role:"Student",          num:"19",hobby:"Film Editing", dream:"Director",       photo:"https://randomuser.me/api/portraits/men/29.jpg",  tags:["Media","Creative"],     wa:"6281234560019",ig:"oscar.permana",   tt:"oscarpermana"},
+  {name:"M. Arif Irwansyah",  role:"Student",          num:"16",hobby:"Astronomy",   dream:"Astronomer",      photo:"https://randomuser.me/api/portraits/women/39.jpg", tags:["Science","Dreamer"],    wa:"",ig:"",   tt:""},
+  {name:"Mila Amelia",role:"Student",          num:"17",hobby:"Skateboarding",dream:"Entrepreneur",   photo:"https://randomuser.me/api/portraits/men/18.jpg",  tags:["Active","Bold"],        wa:"",ig:"",         tt:""},
+  {name:"M. Datul Kahfi",   role:"Student",          num:"18",hobby:"Gardening",   dream:"Botanist",        photo:"https://randomuser.me/api/portraits/women/47.jpg", tags:["Nature","Science"],     wa:"",ig:"",    tt:""},
+  {name:"M. Ginda",  role:"Student",          num:"19",hobby:"Film Editing", dream:"Director",       photo:"https://randomuser.me/api/portraits/men/29.jpg",  tags:["Media","Creative"],     wa:"",ig:"",   tt:""},
   {name:"M. Nabhan Al Elokhi",  role:"Student",          num:"20",hobby:"Touring",      dream:"CEO",    photo:"nabhan.jpeg", tags:["BOS","Preman pasar"],    wa:"6283124746615",ig:"mhmdnabhan__",   tt:"Nbhan_06"},
-  {name:"M. Reifan", role:"Student",          num:"21",hobby:"Calligraphy", dream:"Designer",        photo:"reifan.jpg", tags:["Arts","Detail"],        wa:"6283872982194",ig:"ifannz_8",      tt:"qorirahma"},
-  {name:"Novi Nur N",  role:"Student",          num:"22",hobby:"Robotics",    dream:"AI Researcher",   photo:"https://randomuser.me/api/portraits/men/36.jpg",  tags:["Tech","Future"],        wa:"6281234560022",ig:"rafi.alam",       tt:"rafialam"},
-  {name:"Prama Danistya",role:"Student",          num:"23",hobby:"Origami",     dream:"Architect",       photo:"https://randomuser.me/api/portraits/women/31.jpg", tags:["Arts","Design"],        wa:"6281234560023",ig:"sabrina.hasanah", tt:"sabrinahasanah"},
-  {name:"Raihan",  role:"Student",          num:"24",hobby:"Swimming",    dream:"Marine Biologist",photo:"https://randomuser.me/api/portraits/men/48.jpg",  tags:["Sports","Nature"],      wa:"6281234560024",ig:"teguh.subroto",   tt:"teguhsubroto"},
+  {name:"M. Reifan", role:"Student",          num:"21",hobby:"Calligraphy", dream:"Designer",        photo:"reifan.jpg", tags:["Arts","Detail"],        wa:"6283872982194",ig:"ifannz_8",      tt:""},
+  {name:"Novi Nur N",  role:"Student",          num:"22",hobby:"Robotics",    dream:"AI Researcher",   photo:"https://randomuser.me/api/portraits/men/36.jpg",  tags:["Tech","Future"],        wa:"",ig:"",       tt:""},
+  {name:"Prama Danistya",role:"Student",          num:"23",hobby:"Origami",     dream:"Architect",       photo:"https://randomuser.me/api/portraits/women/31.jpg", tags:["Arts","Design"],        wa:"",ig:"", tt:""},
+  {name:"Raihan",  role:"Student",          num:"24",hobby:"Swimming",    dream:"Marine Biologist",photo:"https://randomuser.me/api/portraits/men/48.jpg",  tags:["Sports","Nature"],      wa:"",ig:"",   tt:""},
   {name:"Reni Rosmawati", role:"Student",          num:"25",hobby:"Photo",       dream:"Music Teacher",   photo:"reni.jpg", tags:["Music","Teaching"],     wa:"6285951465612",ig:"ren_yrosmwt",  tt:"renii_rosma"},
-  {name:"Resfi Andini",  role:"Student",          num:"26",hobby:"Badminton",   dream:"Sports Coach",    photo:"https://randomuser.me/api/portraits/men/57.jpg",  tags:["Sports","Active"],      wa:"6281234560026",ig:"vino.hartanto",   tt:"vinohartanto"},
-  {name:"Risma Maulia D", role:"Student",          num:"27",hobby:"Journaling",  dream:"Therapist",       photo:"https://randomuser.me/api/portraits/women/23.jpg", tags:["Reflective","Caring"],  wa:"6281234560027",ig:"wulan.sari",      tt:"wulansari"},
-  {name:"Robi Maulana",     role:"Student",          num:"28",hobby:"Investing",   dream:"Economist",       photo:"https://randomuser.me/api/portraits/men/66.jpg",  tags:["Finance","Logic"],      wa:"6281234560028",ig:"xavier.lie",      tt:"xavierlie"},
-  {name:"Sahrul Sadin", role:"Student",          num:"29",hobby:"Theater",     dream:"Actress",         photo:"https://randomuser.me/api/portraits/women/82.jpg", tags:["Drama","Arts"],         wa:"6281234560029",ig:"yeni.kurnia",     tt:"yenikurnia"},
+  {name:"Resfi Andini",  role:"Student",          num:"26",hobby:"Badminton",   dream:"Sports Coach",    photo:"https://randomuser.me/api/portraits/men/57.jpg",  tags:["Sports","Active"],      wa:"",ig:"",   tt:""},
+  {name:"Risma Maulia D", role:"Student",          num:"27",hobby:"Journaling",  dream:"Therapist",       photo:"https://randomuser.me/api/portraits/women/23.jpg", tags:["Reflective","Caring"],  wa:"",ig:"",      tt:""},
+  {name:"Robi Maulana",     role:"Student",          num:"28",hobby:"Investing",   dream:"Economist",       photo:"https://randomuser.me/api/portraits/men/66.jpg",  tags:["Finance","Logic"],      wa:"",ig:"",      tt:""},
+  {name:"Sahrul Sadin", role:"Student",          num:"29",hobby:"Theater",     dream:"Actress",         photo:"https://randomuser.me/api/portraits/women/82.jpg", tags:["Drama","Arts"],         wa:"",ig:"",     tt:""},
   {name:"Sinta Ameliya",role:"Treasurer",          num:"30",hobby:"Teaching",    dream:"Professor",       photo:"amel.jpg", tags:["Academic","Leader"],    wa:"6283896141904",ig:"sntamlyaa15",     tt:"ameyyla15"},
-  {name:"Sinta Munawaroh",  role:"Student",          num:"31",hobby:"Cycling",     dream:"Urban Planner",   photo:"https://randomuser.me/api/portraits/men/77.jpg",  tags:["Active","Design"],      wa:"6281234560031",ig:"ariel.saputra",   tt:"arielsaputra"},
-  {name:"Siti Aulia",  role:"Student",          num:"32",hobby:"Fashion Design",dream:"Fashion Designer",photo:"https://randomuser.me/api/portraits/women/90.jpg",tags:["Arts","Style"],        wa:"6281234560032",ig:"bella.adriana",   tt:"belladriana"},
-  {name:"S. Hayatun Nufus",  role:"Student",          num:"33",hobby:"Fashion Design",dream:"Fashion Designer",photo:"https://randomuser.me/api/portraits/women/90.jpg",tags:["Arts","Style"],        wa:"6281234560032",ig:"bella.adriana",   tt:"belladriana"},
+  {name:"Sinta Munawaroh",  role:"Student",          num:"31",hobby:"Cycling",     dream:"Urban Planner",   photo:"https://randomuser.me/api/portraits/men/77.jpg",  tags:["Active","Design"],      wa:"",ig:"",   tt:""},
+  {name:"Siti Aulia",  role:"Student",          num:"32",hobby:"Fashion Design",dream:"Fashion Designer",photo:"https://randomuser.me/api/portraits/women/90.jpg",tags:["Arts","Style"],        wa:"",ig:"",   tt:""},
+  {name:"S. Hayatun Nufus",  role:"Student",          num:"33",hobby:"Fashion Design",dream:"Fashion Designer",photo:"https://randomuser.me/api/portraits/women/90.jpg",tags:["Arts","Style"],        wa:"",ig:"",   tt:""},
   {name:"S. Khusuma Adhawati",  role:"Student",    num:"34",hobby:"Fashion Design",dream:"Fashion Designer",photo:"awa.png",tags:["Arts","Style"],wa:"6285286702997",ig:"stksmaadhwti",   tt:"wawaaaaaa09_"},
 ];
 
@@ -49,6 +49,7 @@ const SVG_IG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c
 const SVG_TT = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>`;
 
 function socialLink(type, val){
+  val=(val||'').trim().replace(/^@/,'');
   if(!val) return `<span class="social-btn ${type} disabled" title="Belum diisi">${type==='wa'?SVG_WA:type==='ig'?SVG_IG:SVG_TT}</span>`;
   let href='';
   if(type==='wa')  href=`https://wa.me/${val}`;
@@ -161,6 +162,35 @@ window.addEventListener('scroll',()=>{
     a.classList.toggle('active',a.getAttribute('href')===sel);
   });
 },{passive:true});
+
+/* ── LIGHTBOX ──────────────────────────────────────── */
+let lbIndex=0;
+const lbItems=()=>[...document.querySelectorAll('.m-item')];
+function showLB(i){
+  const items=lbItems();
+  if(!items.length)return;
+  lbIndex=(i+items.length)%items.length;
+  const it=items[lbIndex];
+  document.getElementById('lb-img').src=it.querySelector('img').getAttribute('src');
+  document.getElementById('lb-cap').innerHTML=it.querySelector('b').innerHTML+'<small>'+it.querySelector('small').innerHTML+'</small>';
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLB(e){
+  if(e&&e.target&&!['lightbox','lb-close'].includes(e.target.id))return;
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function navLB(d,e){if(e)e.stopPropagation();showLB(lbIndex+d);}
+document.getElementById('masonry').addEventListener('click',e=>{
+  const it=e.target.closest('.m-item');if(it)showLB(+it.dataset.i);
+});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='Escape')closeLB({target:{id:'lightbox'}});
+  if(e.key==='ArrowRight')navLB(1);
+  if(e.key==='ArrowLeft')navLB(-1);
+});
 
 /* ── INIT ──────────────────────────────────────────── */
 window.addEventListener('load',()=>{
