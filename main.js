@@ -218,17 +218,20 @@ function openProfile(i){
   pfIndex=i;
   const card=document.getElementById('pfCard');
   card.innerHTML=`
+    <span class="pf-handle"></span>
     <button class="pf-close" type="button" onclick="closeProfile()" aria-label="Close">✕</button>
-    <div class="pf-photo"><img src="${esc(s.photo)}" alt="${esc(s.name)}"></div>
-    <div class="pf-num">#${esc(s.num)}</div>
-    <div class="pf-name">${esc(s.name)}</div>
-    <div class="pf-role">${esc(s.role)}</div>
-    <div class="pf-rows">
-      <div class="pf-row"><span>🎯</span><div><small>Hobby</small>${esc(s.hobby)}</div></div>
-      <div class="pf-row"><span>✨</span><div><small>Dream</small>${esc(s.dream)}</div></div>
+    <div class="pf-scroll">
+      <div class="pf-photo"><img src="${esc(s.photo)}" alt="${esc(s.name)}"></div>
+      <div class="pf-num">#${esc(s.num)}</div>
+      <div class="pf-name">${esc(s.name)}</div>
+      <div class="pf-role">${esc(s.role)}</div>
+      <div class="pf-rows">
+        <div class="pf-row"><span>🎯</span><div><small>Hobby</small>${esc(s.hobby)}</div></div>
+        <div class="pf-row"><span>✨</span><div><small>Dream</small>${esc(s.dream)}</div></div>
+      </div>
+      <div class="student-tags">${(s.tags||[]).map(t=>`<span class="stag">${esc(t)}</span>`).join('')}</div>
+      <div class="student-socials">${socialLink('wa',s.wa)}${socialLink('ig',s.ig)}${socialLink('tt',s.tt)}</div>
     </div>
-    <div class="student-tags">${(s.tags||[]).map(t=>`<span class="stag">${esc(t)}</span>`).join('')}</div>
-    <div class="student-socials">${socialLink('wa',s.wa)}${socialLink('ig',s.ig)}${socialLink('tt',s.tt)}</div>
     <div class="pf-bar">
       <button class="pf-btn" type="button" onclick="stepProfile(-1)">‹ Prev</button>
       <button class="pf-btn" type="button" onclick="stepProfile(1)">Next ›</button>
